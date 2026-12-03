@@ -4,65 +4,233 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bound — Legal &amp; Support</title>
+  <meta name="description" content="Privacy Policy, Terms of Service, and support contact for Bound." />
   <style>
     :root {
-      --bg: #f3f3f5;
-      --card: #fbfbfd;
-      --border: #e3e3e8;
-      --text: #111114;
-      --muted: #4a4a52;
+      --bg: #f6f6f7;
+      --surface: #ffffff;
+      --ink: #111114;
+      --ink-2: #484850;
+      --muted: #6e6e78;
+      --line: #e2e2e7;
       --accent: #0a8535;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0f1014;
-        --card: #1b1c21;
-        --border: #2c2d34;
-        --text: #f5f5f7;
-        --muted: #a4a4b0;
+        --surface: #17181d;
+        --ink: #f5f5f7;
+        --ink-2: #b8b8c2;
+        --muted: #8a8a96;
+        --line: #272830;
         --accent: #3ddc84;
       }
     }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
-      padding: 40px 16px;
       background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
     }
-    .card {
-      max-width: 520px;
+    .shell {
+      max-width: 820px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
+      padding: 0 24px 80px;
     }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-    .links { display: flex; flex-direction: column; gap: 10px; }
-    a.btn {
-      display: block;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      color: var(--text);
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
     }
-    a.btn span { color: var(--accent); float: right; }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 160ms var(--ease);
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .lead {
+      margin: 0;
+      max-width: 52ch;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+
+    .list {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .row:hover {
+      transform: translateY(-2px);
+      border-bottom-color: var(--accent);
+    }
+    .row-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .row-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease);
+    }
+    .row:hover .arrow { transform: translateX(3px); }
+
+    footer {
+      margin-top: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter { animation: enter 380ms var(--ease) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .enter { animation: none; }
+      .row, .arrow, nav a::after { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Bound &mdash; Legal &amp; Support</h1>
-    <p>Local-first attendance tracker &amp; planner by <strong>algomancerx</strong>.</p>
-    <div class="links">
-      <a class="btn" href="./privacy.html">Privacy Policy <span>&rarr;</span></a>
-      <a class="btn" href="./terms.html">Terms of Service <span>&rarr;</span></a>
-      <a class="btn" href="mailto:algomancerx@gmail.com">Contact: algomancerx@gmail.com <span>&rarr;</span></a>
-    </div>
-  </main>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./index.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#1B1C21"/>
+          <path d="M6 8.5h12" stroke="#1E9BFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 12h9" stroke="#3DDC84" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 15.5h6" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Bound
+      </a>
+      <nav aria-label="Legal">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="mailto:algomancerx@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="enter">
+      <section class="hero">
+        <p class="eyebrow">com.bound.attendance</p>
+        <h1>Legal &amp; Support</h1>
+        <p class="lead">
+          Bound is an offline-first attendance tracker and planner built by algomancerx. Your classes, logs, and schedules stay on your phone.
+        </p>
+      </section>
+
+      <div class="list">
+        <a class="row" href="./privacy.html">
+          <div>
+            <div class="row-title">Privacy Policy</div>
+            <div class="row-sub">What stays on your device, Google Play Billing, and how to delete data.</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="row" href="./terms.html">
+          <div>
+            <div class="row-title">Terms of Service</div>
+            <div class="row-sub">Attendance calculation scope, Bound Pro subscriptions, and backups.</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a class="row" href="mailto:algomancerx@gmail.com">
+          <div>
+            <div class="row-title">Support</div>
+            <div class="row-sub">algomancerx@gmail.com</div>
+          </div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>Bound &middot; <code>com.bound.attendance</code></span>
+      <span>Developer: algomancerx</span>
+    </footer>
+  </div>
 </body>
 </html>

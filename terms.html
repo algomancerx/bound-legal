@@ -4,162 +4,309 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — Bound</title>
+  <meta name="description" content="Terms of Service for Bound (com.bound.attendance)." />
   <style>
     :root {
-      --bg: #f3f3f5;
-      --card: #fbfbfd;
-      --border: #e3e3e8;
-      --text: #111114;
-      --muted: #4a4a52;
-      --sub: #6e6e78;
+      --bg: #f6f6f7;
+      --ink: #111114;
+      --ink-2: #484850;
+      --muted: #6e6e78;
+      --line: #e2e2e7;
       --accent: #0a8535;
-      --accent-bg: rgba(10, 133, 53, 0.1);
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0f1014;
-        --card: #1b1c21;
-        --border: #2c2d34;
-        --text: #f5f5f7;
-        --muted: rgba(245, 245, 247, 0.78);
-        --sub: #a4a4b0;
+        --ink: #f5f5f7;
+        --ink-2: #b8b8c2;
+        --muted: #8a8a96;
+        --line: #272830;
         --accent: #3ddc84;
-        --accent-bg: rgba(61, 220, 132, 0.14);
       }
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 28px 16px 56px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.65;
+    html {
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 720px;
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
+    }
+    .shell {
+      max-width: 960px;
       margin: 0 auto;
+      padding: 0 24px 88px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 12px;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      font-size: 16px;
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
-    .meta {
-      margin: 0 0 24px;
-      color: var(--sub);
+    nav { display: flex; gap: 20px; }
+    nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
       font-size: 14px;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 160ms var(--ease);
+    }
+    nav a[aria-current="page"] { color: var(--ink); }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after, nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 48px;
+    }
+    @media (min-width: 780px) {
+      .layout {
+        grid-template-columns: 210px 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .rail {
+        position: sticky;
+        top: 32px;
+      }
+    }
+
+    .rail-meta {
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .rail-meta strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .toc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .toc a:hover {
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    article { max-width: 62ch; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .summary {
+      margin: 0 0 36px;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+    section {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
     h2 {
-      margin: 26px 0 8px;
+      margin: 0;
       font-size: 18px;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
-    p, li {
-      color: var(--muted);
+    p {
+      margin: 0 0 12px;
       font-size: 15px;
-      margin: 0 0 12px;
+      color: var(--ink-2);
     }
-    ul {
-      margin: 0 0 12px;
-      padding-left: 20px;
-    }
-    a {
+    p:last-child { margin-bottom: 0; }
+    a.link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 150ms var(--ease);
     }
-    a:hover { text-decoration: underline; }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-    .footer {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    a.link:hover { border-bottom-color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      color: var(--sub);
+      color: var(--ink);
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter { animation: enter 380ms var(--ease) both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .enter { animation: none; }
+      nav a::after, .toc a, a.link { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="./index.html">Bound Legal</a>
-      <a href="./privacy.html">Privacy Policy</a>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./index.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#1B1C21"/>
+          <path d="M6 8.5h12" stroke="#1E9BFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 12h9" stroke="#3DDC84" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 15.5h6" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Bound
+      </a>
+      <nav aria-label="Legal">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html" aria-current="page">Terms</a>
+        <a href="mailto:algomancerx@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <div class="layout enter">
+      <aside class="rail">
+        <div class="rail-meta">
+          <strong>Terms of Service</strong>
+          Effective Dec 3, 2026<br />
+          <code>com.bound.attendance</code><br />
+          Developer: algomancerx
+        </div>
+        <div class="toc">
+          <a href="#purpose">01 App scope</a>
+          <a href="#subscriptions">02 Subscriptions</a>
+          <a href="#backups">03 Local backups</a>
+          <a href="#ownership">04 Ownership</a>
+          <a href="#liability">05 Liability</a>
+          <a href="#contact">06 Contact</a>
+        </div>
+      </aside>
+
+      <article>
+        <h1>Terms of Service</h1>
+        <p class="summary">
+          By using Bound, you agree to these terms.
+        </p>
+
+        <section id="purpose">
+          <div class="sec-head">
+            <span class="num">01</span>
+            <h2>Attendance tracking scope</h2>
+          </div>
+          <p>
+            Bound calculates percentages, skip buffers, and recovery estimates from the schedules, logs, and holidays you enter. Official attendance records and exam eligibility depend on your school or university, so verify final standing with your institution before skipping classes.
+          </p>
+        </section>
+
+        <section id="subscriptions">
+          <div class="sec-head">
+            <span class="num">02</span>
+            <h2>Bound Pro subscriptions</h2>
+          </div>
+          <p>
+            Bound Pro is offered through Semester (6-month) and Yearly (12-month) auto-renewing plans on Google Play. Payment is charged to your Google Play account at purchase and renews automatically unless cancelled before the current period ends.
+          </p>
+          <p>
+            Manage or cancel anytime under Google Play &rarr; Subscriptions. Refunds follow Google Play's refund policy.
+          </p>
+        </section>
+
+        <section id="backups">
+          <div class="sec-head">
+            <span class="num">03</span>
+            <h2>Local backups</h2>
+          </div>
+          <p>
+            Your records live locally on your device. Uninstalling Bound, clearing app storage, or losing your phone removes local data, so export a JSON backup from Settings if you want an extra copy.
+          </p>
+        </section>
+
+        <section id="ownership">
+          <div class="sec-head">
+            <span class="num">04</span>
+            <h2>Ownership</h2>
+          </div>
+          <p>
+            Bound and its code, design, and brand assets belong to algomancerx. You receive a personal license to run the app for your own academic tracking.
+          </p>
+        </section>
+
+        <section id="liability">
+          <div class="sec-head">
+            <span class="num">05</span>
+            <h2>Warranty &amp; liability</h2>
+          </div>
+          <p>
+            Bound is provided as-is without warranties of uninterrupted reminders or error-free calculations. To the extent permitted by law, algomancerx is not liable for academic penalties, missed classes, or data loss from using the app.
+          </p>
+        </section>
+
+        <section id="contact">
+          <div class="sec-head">
+            <span class="num">06</span>
+            <h2>Updates &amp; contact</h2>
+          </div>
+          <p>
+            Updated terms will be posted at this URL with a revised effective date. Questions: <a class="link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
+          </p>
+        </section>
+      </article>
     </div>
-
-    <main class="card">
-      <span class="badge">Terms of Use</span>
-      <h1>Terms of Service for Bound</h1>
-      <p class="meta">
-        Effective Date: December 3, 2026 &middot; Package ID: <code>com.bound.attendance</code> &middot; Developer: algomancerx
-      </p>
-
-      <p>
-        By downloading or using <strong>Bound</strong>, you agree to these Terms of Service. If you do not agree, do not use the app.
-      </p>
-
-      <h2>1. Informational Attendance Tracking</h2>
-      <p>
-        Bound is a personal attendance tracking and simulation utility designed to help you estimate attendance percentages, skip buffers, and recovery plans. Calculations depend entirely on the classes, rules, and holidays you enter. You remain solely responsible for verifying official attendance records and institutional eligibility requirements with your school or university.
-      </p>
-
-      <h2>2. Bound Pro Subscriptions</h2>
-      <ul>
-        <li><strong>Plans:</strong> Bound Pro may be offered via auto-renewing Semester (6-month) and Yearly (12-month) subscriptions through Google Play.</li>
-        <li><strong>Billing &amp; Renewal:</strong> Payment is charged to your Google Play account upon purchase confirmation. Subscriptions renew automatically unless cancelled before the end of the current billing period.</li>
-        <li><strong>Cancellation &amp; Refunds:</strong> You can manage or cancel your subscription anytime in Google Play &rarr; Subscriptions. Refund requests are handled under Google Play&rsquo;s refund policies.</li>
-      </ul>
-
-      <h2>3. Local Data &amp; Backups</h2>
-      <p>
-        Bound stores your data locally on your device. We are not responsible for data loss caused by uninstalling the app, clearing device storage, or device failure. Use Bound&rsquo;s JSON Export feature regularly if you want an external copy of your records.
-      </p>
-
-      <h2>4. Acceptable Use &amp; Ownership</h2>
-      <p>
-        Bound and its interface, visual assets, and source code remain the intellectual property of <strong>algomancerx</strong>. You are granted a personal, non-transferable, non-exclusive license to use the app for personal academic tracking.
-      </p>
-
-      <h2>5. Disclaimer &amp; Limitation of Liability</h2>
-      <p>
-        Bound is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind. To the maximum extent permitted by law, algomancerx is not liable for academic penalties, missed classes, or indirect damages resulting from reliance on app calculations or reminder timing.
-      </p>
-
-      <h2>6. Changes &amp; Contact</h2>
-      <p>
-        We may update these Terms from time to time by posting the revised version here. Questions may be sent to
-        <a href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
-      </p>
-
-      <div class="footer">
-        Bound (&ldquo;com.bound.attendance&rdquo;) &middot; Published by algomancerx
-      </div>
-    </main>
   </div>
 </body>
 </html>

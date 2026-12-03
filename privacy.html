@@ -4,176 +4,324 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Bound</title>
+  <meta name="description" content="Privacy Policy for Bound (com.bound.attendance)." />
   <style>
     :root {
-      --bg: #f3f3f5;
-      --card: #fbfbfd;
-      --border: #e3e3e8;
-      --text: #111114;
-      --muted: #4a4a52;
-      --sub: #6e6e78;
+      --bg: #f6f6f7;
+      --ink: #111114;
+      --ink-2: #484850;
+      --muted: #6e6e78;
+      --line: #e2e2e7;
       --accent: #0a8535;
-      --accent-bg: rgba(10, 133, 53, 0.1);
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0f1014;
-        --card: #1b1c21;
-        --border: #2c2d34;
-        --text: #f5f5f7;
-        --muted: rgba(245, 245, 247, 0.78);
-        --sub: #a4a4b0;
+        --ink: #f5f5f7;
+        --ink-2: #b8b8c2;
+        --muted: #8a8a96;
+        --line: #272830;
         --accent: #3ddc84;
-        --accent-bg: rgba(61, 220, 132, 0.14);
       }
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 28px 16px 56px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.65;
+    html {
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 720px;
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
+    }
+    .shell {
+      max-width: 960px;
       margin: 0 auto;
+      padding: 0 24px 88px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 12px;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      font-size: 16px;
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
-    .meta {
-      margin: 0 0 24px;
-      color: var(--sub);
+    nav { display: flex; gap: 20px; }
+    nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
       font-size: 14px;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 160ms var(--ease);
+    }
+    nav a[aria-current="page"] { color: var(--ink); }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after, nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 48px;
+    }
+    @media (min-width: 780px) {
+      .layout {
+        grid-template-columns: 210px 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .rail {
+        position: sticky;
+        top: 32px;
+      }
+    }
+
+    .rail-meta {
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .rail-meta strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .toc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .toc a:hover {
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    article { max-width: 62ch; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .summary {
+      margin: 0 0 36px;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+    section {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
     h2 {
-      margin: 26px 0 8px;
+      margin: 0;
       font-size: 18px;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
-    p, li {
-      color: var(--muted);
+    p {
+      margin: 0 0 12px;
       font-size: 15px;
-      margin: 0 0 12px;
+      color: var(--ink-2);
     }
-    ul {
-      margin: 0 0 12px;
-      padding-left: 20px;
-    }
-    a {
+    p:last-child { margin-bottom: 0; }
+    a.link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 150ms var(--ease);
     }
-    a:hover { text-decoration: underline; }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-    .footer {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    a.link:hover { border-bottom-color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      color: var(--sub);
+      color: var(--ink);
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter { animation: enter 380ms var(--ease) both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .enter { animation: none; }
+      nav a::after, .toc a, a.link { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="./index.html">Bound Legal</a>
-      <a href="./terms.html">Terms of Service</a>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./index.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#1B1C21"/>
+          <path d="M6 8.5h12" stroke="#1E9BFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 12h9" stroke="#3DDC84" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 15.5h6" stroke="#FFB020" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Bound
+      </a>
+      <nav aria-label="Legal">
+        <a href="./privacy.html" aria-current="page">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="mailto:algomancerx@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <div class="layout enter">
+      <aside class="rail">
+        <div class="rail-meta">
+          <strong>Privacy Policy</strong>
+          Effective Dec 3, 2026<br />
+          <code>com.bound.attendance</code><br />
+          Developer: algomancerx
+        </div>
+        <div class="toc">
+          <a href="#local-data">01 Local storage</a>
+          <a href="#backups">02 Backups</a>
+          <a href="#notifications">03 Notifications</a>
+          <a href="#billing">04 Play Billing</a>
+          <a href="#deletion">05 Deletion</a>
+          <a href="#age">06 Age limit</a>
+          <a href="#contact">07 Contact</a>
+        </div>
+      </aside>
+
+      <article>
+        <h1>Privacy Policy</h1>
+        <p class="summary">
+          Bound stores your timetable and attendance locally on your phone. There are no accounts, no developer servers receiving your logs, and no ad SDKs.
+        </p>
+
+        <section id="local-data">
+          <div class="sec-head">
+            <span class="num">01</span>
+            <h2>Local storage</h2>
+          </div>
+          <p>
+            Every subject, schedule slot, attendance mark, holiday, and target percentage you add is written to a local SQLite database and local widget storage on your device.
+          </p>
+          <p>
+            Bound runs without sign-in and sends none of this academic data to algomancerx or third-party ad networks.
+          </p>
+        </section>
+
+        <section id="backups">
+          <div class="sec-head">
+            <span class="num">02</span>
+            <h2>Manual backups</h2>
+          </div>
+          <p>
+            When you export or import a JSON backup, Bound uses Android's system file picker and share sheet. Where that file goes is up to you, and algomancerx has no access to it.
+          </p>
+        </section>
+
+        <section id="notifications">
+          <div class="sec-head">
+            <span class="num">03</span>
+            <h2>Reminders and permissions</h2>
+          </div>
+          <p>
+            Class reminders are scheduled locally on your phone. Bound requests notification permission, vibration, and boot-completed access solely so reminders still fire after you restart your device. No push tokens or device identifiers leave your phone.
+          </p>
+        </section>
+
+        <section id="billing">
+          <div class="sec-head">
+            <span class="num">04</span>
+            <h2>Google Play Billing</h2>
+          </div>
+          <p>
+            Bound Pro subscriptions (Semester and Yearly) are handled by Google Play Billing. Google LLC processes payment details and subscription receipts under the
+            <a class="link" href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>. algomancerx never sees your card, UPI, or Google account billing details.
+          </p>
+        </section>
+
+        <section id="deletion">
+          <div class="sec-head">
+            <span class="num">05</span>
+            <h2>Deleting your data</h2>
+          </div>
+          <p>
+            Because your records live only on your device, you can remove them anytime by resetting data in Bound Settings, clearing app storage in Android Settings, or uninstalling Bound.
+          </p>
+        </section>
+
+        <section id="age">
+          <div class="sec-head">
+            <span class="num">06</span>
+            <h2>Age limit</h2>
+          </div>
+          <p>
+            Bound is built for students aged 13 and older and is not intended for children under 13.
+          </p>
+        </section>
+
+        <section id="contact">
+          <div class="sec-head">
+            <span class="num">07</span>
+            <h2>Changes &amp; contact</h2>
+          </div>
+          <p>
+            If Bound adds features that handle data differently, this page will be updated with a new effective date before those changes ship.
+          </p>
+          <p>
+            Questions or privacy requests: <a class="link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
+          </p>
+        </section>
+      </article>
     </div>
-
-    <main class="card">
-      <span class="badge">Local-First Privacy</span>
-      <h1>Privacy Policy for Bound</h1>
-      <p class="meta">
-        Effective Date: December 3, 2026 &middot; Package ID: <code>com.bound.attendance</code> &middot; Developer: algomancerx
-      </p>
-
-      <p>
-        Bound (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is a local-first attendance tracker and planner built by <strong>algomancerx</strong>. We respect your privacy and designed Bound so that your academic records stay on your device.
-      </p>
-
-      <h2>1. Data Stored Locally on Your Device</h2>
-      <p>
-        All information you enter into Bound—including subject names, codes, weekly class schedules, attendance logs, holiday dates, target percentages, and app preferences—is stored exclusively in a local database (SQLite) and local widget storage on your device.
-      </p>
-      <ul>
-        <li>Bound does <strong>not</strong> require user accounts or login.</li>
-        <li>Bound does <strong>not</strong> upload or sync your attendance records to any developer-owned servers.</li>
-        <li>Bound contains <strong>no third-party advertising SDKs</strong> and does not sell or share personal data.</li>
-      </ul>
-
-      <h2>2. Manual Backup &amp; Restore</h2>
-      <p>
-        Bound lets you export and import a JSON backup file of your local database using your device&rsquo;s native file picker and share sheet. Exporting and storing that backup file is initiated solely by you, and we never have access to your backup files.
-      </p>
-
-      <h2>3. Local Notifications &amp; Device Permissions</h2>
-      <p>
-        If you enable class reminders, Bound schedules local notifications directly on your device using Android system permissions (such as notification permission, vibration, and boot-completed rescheduling so reminders survive device restarts). No remote push notification tokens or personal identifiers are transmitted to us.
-      </p>
-
-      <h2>4. Subscriptions &amp; Google Play Billing</h2>
-      <p>
-        Optional paid subscriptions for <strong>Bound Pro</strong> (such as Semester and Yearly plans) are processed exclusively through <strong>Google Play Billing</strong> by Google LLC. We do not collect or store your credit card numbers, UPI details, billing address, or Google account credentials. Google&rsquo;s handling of payment and purchase metadata is governed by the
-        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
-      </p>
-
-      <h2>5. Data Deletion &amp; Retention</h2>
-      <p>
-        Because Bound stores your attendance data strictly on your device, you remain in full control at all times. You can delete individual subjects, reset your data, clear Bound&rsquo;s app storage in Android Settings, or uninstall the app to permanently remove local data.
-      </p>
-
-      <h2>6. Children&rsquo;s Privacy</h2>
-      <p>
-        Bound is intended for college and high-school students (ages 13 and older) and is not directed to children under 13. We do not knowingly collect personal information from children.
-      </p>
-
-      <h2>7. Changes to This Policy</h2>
-      <p>
-        We may update this Privacy Policy if Bound adds new features (such as optional cloud sync or new billing integrations). Any updates will be posted at this URL with a revised Effective Date.
-      </p>
-
-      <h2>8. Contact</h2>
-      <p>
-        Questions or privacy requests can be sent to <strong>algomancerx</strong> at
-        <a href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
-      </p>
-
-      <div class="footer">
-        Bound (&ldquo;com.bound.attendance&rdquo;) &middot; Published by algomancerx
-      </div>
-    </main>
   </div>
 </body>
 </html>
