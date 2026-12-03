@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Bound</title>
+  <style>
+    :root {
+      --bg: #f3f3f5;
+      --card: #fbfbfd;
+      --border: #e3e3e8;
+      --text: #111114;
+      --muted: #4a4a52;
+      --sub: #6e6e78;
+      --accent: #0a8535;
+      --accent-bg: rgba(10, 133, 53, 0.1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1014;
+        --card: #1b1c21;
+        --border: #2c2d34;
+        --text: #f5f5f7;
+        --muted: rgba(245, 245, 247, 0.78);
+        --sub: #a4a4b0;
+        --accent: #3ddc84;
+        --accent-bg: rgba(61, 220, 132, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0 0 24px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    h2 {
+      margin: 26px 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover { text-decoration: underline; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--sub);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="./index.html">Bound Legal</a>
+      <a href="./terms.html">Terms of Service</a>
+    </div>
+
+    <main class="card">
+      <span class="badge">Local-First Privacy</span>
+      <h1>Privacy Policy for Bound</h1>
+      <p class="meta">
+        Effective Date: December 3, 2026 &middot; Package ID: <code>com.bound.attendance</code> &middot; Developer: algomancerx
+      </p>
+
+      <p>
+        Bound (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is a local-first attendance tracker and planner built by <strong>algomancerx</strong>. We respect your privacy and designed Bound so that your academic records stay on your device.
+      </p>
+
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <p>
+        All information you enter into Bound—including subject names, codes, weekly class schedules, attendance logs, holiday dates, target percentages, and app preferences—is stored exclusively in a local database (SQLite) and local widget storage on your device.
+      </p>
+      <ul>
+        <li>Bound does <strong>not</strong> require user accounts or login.</li>
+        <li>Bound does <strong>not</strong> upload or sync your attendance records to any developer-owned servers.</li>
+        <li>Bound contains <strong>no third-party advertising SDKs</strong> and does not sell or share personal data.</li>
+      </ul>
+
+      <h2>2. Manual Backup &amp; Restore</h2>
+      <p>
+        Bound lets you export and import a JSON backup file of your local database using your device&rsquo;s native file picker and share sheet. Exporting and storing that backup file is initiated solely by you, and we never have access to your backup files.
+      </p>
+
+      <h2>3. Local Notifications &amp; Device Permissions</h2>
+      <p>
+        If you enable class reminders, Bound schedules local notifications directly on your device using Android system permissions (such as notification permission, vibration, and boot-completed rescheduling so reminders survive device restarts). No remote push notification tokens or personal identifiers are transmitted to us.
+      </p>
+
+      <h2>4. Subscriptions &amp; Google Play Billing</h2>
+      <p>
+        Optional paid subscriptions for <strong>Bound Pro</strong> (such as Semester and Yearly plans) are processed exclusively through <strong>Google Play Billing</strong> by Google LLC. We do not collect or store your credit card numbers, UPI details, billing address, or Google account credentials. Google&rsquo;s handling of payment and purchase metadata is governed by the
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+      </p>
+
+      <h2>5. Data Deletion &amp; Retention</h2>
+      <p>
+        Because Bound stores your attendance data strictly on your device, you remain in full control at all times. You can delete individual subjects, reset your data, clear Bound&rsquo;s app storage in Android Settings, or uninstall the app to permanently remove local data.
+      </p>
+
+      <h2>6. Children&rsquo;s Privacy</h2>
+      <p>
+        Bound is intended for college and high-school students (ages 13 and older) and is not directed to children under 13. We do not knowingly collect personal information from children.
+      </p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy if Bound adds new features (such as optional cloud sync or new billing integrations). Any updates will be posted at this URL with a revised Effective Date.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Questions or privacy requests can be sent to <strong>algomancerx</strong> at
+        <a href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
+      </p>
+
+      <div class="footer">
+        Bound (&ldquo;com.bound.attendance&rdquo;) &middot; Published by algomancerx
+      </div>
+    </main>
+  </div>
+</body>
+</html>
