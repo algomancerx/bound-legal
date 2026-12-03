@@ -7,92 +7,121 @@
   <meta name="description" content="Terms of Service for Bound (com.bound.attendance)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface-2: #f0f1f4;
-      --ink: #111114;
-      --ink-2: #44454e;
-      --muted: #6e6f7a;
-      --line: rgba(17, 17, 20, 0.08);
+      --bg: #f6f7f9;
+      --bg-elevated: #ffffff;
+      --bg-glass: rgba(246, 247, 249, 0.80);
+      --ink: #0e0f12;
+      --ink-2: #464852;
+      --muted: #71737f;
+      --line: rgba(14, 15, 18, 0.09);
+      --dot: rgba(14, 15, 18, 0.09);
       --accent: #0a8535;
-      --accent-soft: rgba(10, 133, 53, 0.09);
-      --glow-1: rgba(10, 133, 53, 0.06);
-      --glow-2: rgba(30, 155, 255, 0.05);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.04);
+      --accent-soft: rgba(10, 133, 53, 0.10);
+      --glow-a: rgba(10, 133, 53, 0.09);
+      --glow-b: rgba(30, 155, 255, 0.07);
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0b0c10;
-        --surface: #14151b;
-        --surface-2: #1c1d25;
+        --bg: #090a0d;
+        --bg-elevated: #13141a;
+        --bg-glass: rgba(9, 10, 13, 0.78);
         --ink: #f5f5f7;
-        --ink-2: #b8b9c4;
-        --muted: #848694;
+        --ink-2: #b4b6c2;
+        --muted: #7c7e8c;
         --line: rgba(255, 255, 255, 0.08);
+        --dot: rgba(255, 255, 255, 0.08);
         --accent: #3ddc84;
-        --accent-soft: rgba(61, 220, 132, 0.12);
-        --glow-1: rgba(61, 220, 132, 0.10);
-        --glow-2: rgba(30, 155, 255, 0.07);
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
+        --accent-soft: rgba(61, 220, 132, 0.13);
+        --glow-a: rgba(61, 220, 132, 0.12);
+        --glow-b: rgba(30, 155, 255, 0.08);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0b0c10;
-      --surface: #14151b;
-      --surface-2: #1c1d25;
+      --bg: #090a0d;
+      --bg-elevated: #13141a;
+      --bg-glass: rgba(9, 10, 13, 0.78);
       --ink: #f5f5f7;
-      --ink-2: #b8b9c4;
-      --muted: #848694;
+      --ink-2: #b4b6c2;
+      --muted: #7c7e8c;
       --line: rgba(255, 255, 255, 0.08);
+      --dot: rgba(255, 255, 255, 0.08);
       --accent: #3ddc84;
-      --accent-soft: rgba(61, 220, 132, 0.12);
-      --glow-1: rgba(61, 220, 132, 0.10);
-      --glow-2: rgba(30, 155, 255, 0.07);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
+      --accent-soft: rgba(61, 220, 132, 0.13);
+      --glow-a: rgba(61, 220, 132, 0.12);
+      --glow-b: rgba(30, 155, 255, 0.08);
     }
+
     * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(640px 360px at 12% -4%, var(--glow-1), transparent 70%),
-        radial-gradient(580px 340px at 90% 0%, var(--glow-2), transparent 70%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
       font-family: "Figtree", system-ui, -apple-system, sans-serif;
-      line-height: 1.68;
+      line-height: 1.72;
     }
-    .shell {
-      max-width: 980px;
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(680px 360px at 14% -4%, var(--glow-a), transparent 65%),
+        radial-gradient(580px 340px at 88% 2%, var(--glow-b), transparent 65%);
+    }
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 45%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 45%);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 24px 88px;
-    }
-    header {
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
+    }
+    .progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      transition: width 80ms linear;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       color: var(--ink);
       text-decoration: none;
       font-weight: 700;
       font-size: 16px;
       letter-spacing: -0.02em;
     }
-    .header-right { display: flex; align-items: center; gap: 18px; }
+    .nav-group { display: flex; align-items: center; gap: 20px; }
     nav { display: flex; align-items: center; gap: 18px; }
     nav a {
       color: var(--muted);
@@ -108,112 +137,153 @@
       height: 34px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--bg-elevated);
       color: var(--muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: color 160ms var(--ease), border-color 160ms var(--ease), transform 140ms var(--ease);
+      transition: color 150ms var(--ease), border-color 150ms var(--ease), transform 140ms var(--ease);
     }
     .theme-btn:hover { color: var(--ink); border-color: var(--accent); }
-    .theme-btn:active { transform: scale(0.95); }
+    .theme-btn:active { transform: scale(0.94); }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    .doc-header {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .doc-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+    }
+    .doc-lead {
+      margin: 0;
+      max-width: 56ch;
+      font-size: 17px;
+      color: var(--ink-2);
+    }
+    .doc-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+    }
+    .doc-switch a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 150ms var(--ease), background 150ms var(--ease);
+    }
+    .doc-switch a[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     .layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 36px;
-      padding-top: 44px;
+      gap: 40px;
+      padding-top: 40px;
     }
-    @media (min-width: 800px) {
+    @media (min-width: 820px) {
       .layout {
-        grid-template-columns: 230px 1fr;
-        gap: 56px;
+        grid-template-columns: 220px 1fr;
+        gap: 72px;
         align-items: start;
       }
-      .rail { position: sticky; top: 28px; }
+      .rail { position: sticky; top: 88px; }
     }
 
-    .rail-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .rail-meta {
-      font-size: 13px;
-      color: var(--muted);
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-    .rail-meta strong {
-      display: block;
-      color: var(--ink);
-      font-size: 14.5px;
+    .rail-title {
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 12px;
     }
-    .toc { display: flex; flex-direction: column; gap: 4px; }
+    .toc {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--line);
+    }
     .toc a {
+      margin-left: -1px;
+      padding: 7px 0 7px 14px;
+      border-left: 2px solid transparent;
       color: var(--muted);
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
-      padding: 5px 8px;
-      border-radius: 8px;
-      transition: color 140ms var(--ease), background 140ms var(--ease);
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
     }
-    .toc a:hover { color: var(--ink); background: var(--surface-2); }
-    .toc a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .toc a:hover { color: var(--ink); }
+    .toc a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+    .rail-foot {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     article { max-width: 64ch; }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
-    }
-    .summary {
-      margin: 0 0 28px;
-      font-size: 16.5px;
-      color: var(--ink-2);
-    }
 
     section {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px 24px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 88px;
     }
+    section:first-of-type { border-top: none; padding-top: 0; }
     .sec-head {
       display: flex;
       align-items: baseline;
-      gap: 11px;
-      margin-bottom: 10px;
+      gap: 14px;
+      margin-bottom: 12px;
     }
     .num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
       font-variant-numeric: tabular-nums;
     }
     h2 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
     p {
-      margin: 0 0 12px;
-      font-size: 15.5px;
+      margin: 0 0 14px;
+      font-size: 16px;
       color: var(--ink-2);
     }
     p:last-child { margin-bottom: 0; }
@@ -225,38 +295,30 @@
       transition: border-color 150ms var(--ease);
     }
     a.link:hover { border-bottom-color: var(--accent); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      color: var(--ink);
-    }
 
     .pager {
-      margin-top: 24px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
     .pager a {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 18px;
       text-decoration: none;
       color: var(--ink);
-      transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+      transition: transform 160ms var(--ease), color 160ms var(--ease);
     }
-    .pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .pager-k { display: block; font-size: 12px; color: var(--muted); }
-    .pager-v { display: block; font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .pager a:hover { color: var(--accent); transform: translateX(3px); }
+    .pager-k { display: block; font-size: 12.5px; color: var(--muted); }
+    .pager-v { display: block; font-size: 16px; font-weight: 700; margin-top: 2px; }
     .pager a.next { text-align: right; }
 
     @keyframes enter {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .enter { animation: enter 420ms var(--ease) both; }
+    .enter { animation: enter 440ms var(--ease) both; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .enter { animation: none; }
@@ -265,61 +327,68 @@
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <rect width="28" height="28" rx="8" fill="#1B1C21"/>
-          <rect x="0.5" y="0.5" width="27" height="27" rx="7.5" stroke="rgba(255,255,255,0.1)"/>
+          <rect x="0.5" y="0.5" width="27" height="27" rx="7.5" stroke="rgba(255,255,255,0.12)"/>
           <path d="M7.5 10h13" stroke="#1E9BFF" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M7.5 14h9.5" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M7.5 18h6" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
         Bound
       </a>
-      <div class="header-right">
+      <div class="nav-group">
         <nav aria-label="Legal">
           <a href="./privacy.html">Privacy</a>
           <a href="./terms.html" aria-current="page">Terms</a>
+          <a href="mailto:algomancerx@gmail.com">Support</a>
         </nav>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Switch light or dark theme">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
       </div>
-    </header>
+    </div>
+    <div class="progress-bar" id="readProgress"></div>
+  </header>
 
-    <div class="layout enter">
+  <main class="container enter">
+    <div class="doc-header">
+      <div>
+        <div class="doc-meta mono">EFFECTIVE DEC 3, 2026 &middot; com.bound.attendance</div>
+        <h1>Terms of Service</h1>
+        <p class="doc-lead">
+          By using Bound, you agree to these terms.
+        </p>
+      </div>
+      <div class="doc-switch" role="navigation" aria-label="Document switcher">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html" aria-current="page">Terms</a>
+      </div>
+    </div>
+
+    <div class="layout">
       <aside class="rail">
-        <div class="rail-card">
-          <div class="rail-meta">
-            <strong>Terms of Service</strong>
-            Effective Dec 3, 2026<br />
-            <code>com.bound.attendance</code><br />
-            Developer: algomancerx
-          </div>
-          <div class="toc" id="toc">
-            <a href="#purpose" class="active">01 App scope</a>
-            <a href="#subscriptions">02 Subscriptions</a>
-            <a href="#backups">03 Local backups</a>
-            <a href="#ownership">04 Ownership</a>
-            <a href="#liability">05 Liability</a>
-            <a href="#contact">06 Contact</a>
-          </div>
+        <p class="rail-title">On this page</p>
+        <div class="toc" id="toc">
+          <a href="#purpose" class="active">01 App scope</a>
+          <a href="#subscriptions">02 Subscriptions</a>
+          <a href="#backups">03 Local backups</a>
+          <a href="#ownership">04 Ownership</a>
+          <a href="#liability">05 Liability</a>
+          <a href="#contact">06 Contact</a>
+        </div>
+        <div class="rail-foot">
+          Developer: <strong>algomancerx</strong><br />
+          <a class="link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>
         </div>
       </aside>
 
       <article>
-        <h1>Terms of Service</h1>
-        <p class="summary">
-          By using Bound, you agree to these terms.
-        </p>
-
         <section id="purpose">
           <div class="sec-head">
-            <span class="num">01</span>
+            <span class="num mono">01</span>
             <h2>Attendance tracking scope</h2>
           </div>
           <p>
@@ -329,7 +398,7 @@
 
         <section id="subscriptions">
           <div class="sec-head">
-            <span class="num">02</span>
+            <span class="num mono">02</span>
             <h2>Bound Pro subscriptions</h2>
           </div>
           <p>
@@ -342,7 +411,7 @@
 
         <section id="backups">
           <div class="sec-head">
-            <span class="num">03</span>
+            <span class="num mono">03</span>
             <h2>Local backups</h2>
           </div>
           <p>
@@ -352,7 +421,7 @@
 
         <section id="ownership">
           <div class="sec-head">
-            <span class="num">04</span>
+            <span class="num mono">04</span>
             <h2>Ownership</h2>
           </div>
           <p>
@@ -362,7 +431,7 @@
 
         <section id="liability">
           <div class="sec-head">
-            <span class="num">05</span>
+            <span class="num mono">05</span>
             <h2>Warranty &amp; liability</h2>
           </div>
           <p>
@@ -372,7 +441,7 @@
 
         <section id="contact">
           <div class="sec-head">
-            <span class="num">06</span>
+            <span class="num mono">06</span>
             <h2>Updates &amp; contact</h2>
           </div>
           <p>
@@ -392,21 +461,36 @@
         </div>
       </article>
     </div>
-  </div>
+  </main>
 
   <script>
     (function () {
       var btn = document.getElementById('themeToggle');
       var root = document.documentElement;
+      var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function isDarkMode() {
+        return root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      function syncIcon() { btn.innerHTML = isDarkMode() ? sunSvg : moonSvg; }
       var saved = localStorage.getItem('bound_legal_theme');
       if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      syncIcon();
+
       btn.addEventListener('click', function () {
-        var isDark = root.getAttribute('data-theme') === 'dark' ||
-          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var next = isDark ? 'light' : 'dark';
+        var next = isDarkMode() ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         localStorage.setItem('bound_legal_theme', next);
+        syncIcon();
       });
+
+      var bar = document.getElementById('readProgress');
+      window.addEventListener('scroll', function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
+      }, { passive: true });
 
       var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
       var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
