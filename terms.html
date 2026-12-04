@@ -7,459 +7,303 @@
   <meta name="description" content="Terms of Service for Bound (com.bound.attendance)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --bg-elevated: #ffffff;
-      --bg-glass: rgba(246, 247, 249, 0.80);
-      --ink: #0e0f12;
-      --ink-2: #464852;
-      --muted: #71737f;
-      --line: rgba(14, 15, 18, 0.09);
-      --dot: rgba(14, 15, 18, 0.09);
-      --accent: #0a8535;
-      --accent-soft: rgba(10, 133, 53, 0.10);
-      --glow-a: rgba(10, 133, 53, 0.09);
-      --glow-b: rgba(30, 155, 255, 0.07);
+      --bg: #fafafa;
+      --fg: #0a0a0a;
+      --fg-70: rgba(10, 10, 10, 0.70);
+      --fg-58: rgba(10, 10, 10, 0.58);
+      --fg-50: rgba(10, 10, 10, 0.50);
+      --fg-40: rgba(10, 10, 10, 0.40);
+      --muted: #f2f2f2;
+      --border: rgba(10, 10, 10, 0.09);
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #090a0d;
-        --bg-elevated: #13141a;
-        --bg-glass: rgba(9, 10, 13, 0.78);
-        --ink: #f5f5f7;
-        --ink-2: #b4b6c2;
-        --muted: #7c7e8c;
-        --line: rgba(255, 255, 255, 0.08);
-        --dot: rgba(255, 255, 255, 0.08);
-        --accent: #3ddc84;
-        --accent-soft: rgba(61, 220, 132, 0.13);
-        --glow-a: rgba(61, 220, 132, 0.12);
-        --glow-b: rgba(30, 155, 255, 0.08);
+        --bg: #0a0a0a;
+        --fg: #ededed;
+        --fg-70: rgba(237, 237, 237, 0.70);
+        --fg-58: rgba(237, 237, 237, 0.58);
+        --fg-50: rgba(237, 237, 237, 0.50);
+        --fg-40: rgba(237, 237, 237, 0.40);
+        --muted: #171717;
+        --border: rgba(255, 255, 255, 0.10);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #090a0d;
-      --bg-elevated: #13141a;
-      --bg-glass: rgba(9, 10, 13, 0.78);
-      --ink: #f5f5f7;
-      --ink-2: #b4b6c2;
-      --muted: #7c7e8c;
-      --line: rgba(255, 255, 255, 0.08);
-      --dot: rgba(255, 255, 255, 0.08);
-      --accent: #3ddc84;
-      --accent-soft: rgba(61, 220, 132, 0.13);
-      --glow-a: rgba(61, 220, 132, 0.12);
-      --glow-b: rgba(30, 155, 255, 0.08);
+      --bg: #0a0a0a;
+      --fg: #ededed;
+      --fg-70: rgba(237, 237, 237, 0.70);
+      --fg-58: rgba(237, 237, 237, 0.58);
+      --fg-50: rgba(237, 237, 237, 0.50);
+      --fg-40: rgba(237, 237, 237, 0.40);
+      --muted: #171717;
+      --border: rgba(255, 255, 255, 0.10);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--ink);
-      font-family: "Figtree", system-ui, -apple-system, sans-serif;
-      line-height: 1.72;
-    }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(680px 360px at 14% -4%, var(--glow-a), transparent 65%),
-        radial-gradient(580px 340px at 88% 2%, var(--glow-b), transparent 65%);
-    }
-    .backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 45%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 45%);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: var(--bg-glass);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .progress-bar {
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      height: 2px;
-      width: 0%;
-      background: var(--accent);
-      transition: width 80ms linear;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-    }
-    .nav-group { display: flex; align-items: center; gap: 20px; }
-    nav { display: flex; align-items: center; gap: 18px; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
+      color: var(--fg);
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 14px;
-      font-weight: 500;
-      transition: color 160ms var(--ease);
+      line-height: 1.6;
     }
-    nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-    nav a:hover { color: var(--ink); }
-    .theme-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg-elevated);
-      color: var(--muted);
+    .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+
+    main {
+      max-width: 32rem;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+    @media (min-width: 640px) {
+      main { padding: 24px 24px 80px; }
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: color 150ms var(--ease), border-color 150ms var(--ease), transform 140ms var(--ease);
-    }
-    .theme-btn:hover { color: var(--ink); border-color: var(--accent); }
-    .theme-btn:active { transform: scale(0.94); }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px 96px;
-    }
-
-    .doc-header {
-      padding: 52px 0 36px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .doc-meta {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 1.04;
-    }
-    .doc-lead {
-      margin: 0;
-      max-width: 56ch;
-      font-size: 17px;
-      color: var(--ink-2);
-    }
-    .doc-switch {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--line);
-    }
-    .doc-switch a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
       text-decoration: none;
-      color: var(--muted);
-      transition: color 150ms var(--ease), background 150ms var(--ease);
     }
-    .doc-switch a[aria-current="page"] {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .layout {
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding-top: 40px;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease);
     }
-    @media (min-width: 820px) {
-      .layout {
-        grid-template-columns: 220px 1fr;
-        gap: 72px;
-        align-items: start;
-      }
-      .rail { position: sticky; top: 88px; }
-    }
+    .theme-btn:hover { background: var(--muted); }
 
-    .rail-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 12px;
+    .crumb-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--fg-50);
     }
-    .toc {
+    .crumb-row a {
+      color: var(--fg-50);
+      text-decoration: none;
+      transition: color 150ms var(--ease);
+    }
+    .crumb-row a:hover, .crumb-row a[aria-current="page"] { color: var(--fg); }
+    .crumb-links { display: flex; gap: 12px; }
+
+    .intro {
+      margin-top: 24px;
       display: flex;
       flex-direction: column;
-      border-left: 1px solid var(--line);
+      gap: 12px;
     }
-    .toc a {
-      margin-left: -1px;
-      padding: 7px 0 7px 14px;
-      border-left: 2px solid transparent;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
+    h1 {
+      margin: 0;
+      font-size: 16px;
       font-weight: 500;
-      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+      color: var(--fg);
+      letter-spacing: -0.01em;
     }
-    .toc a:hover { color: var(--ink); }
-    .toc a.active {
-      color: var(--accent);
-      border-left-color: var(--accent);
-      font-weight: 600;
+    .lead {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--fg-70);
     }
-    .rail-foot {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--muted);
+    .meta-line {
+      margin: 0;
+      font-size: 12px;
+      color: var(--fg-50);
     }
 
-    article { max-width: 64ch; }
-
+    .sections {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+    }
     section {
-      padding: 32px 0;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 88px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
     }
-    section:first-of-type { border-top: none; padding-top: 0; }
-    .sec-head {
-      display: flex;
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 10px;
       align-items: baseline;
-      gap: 14px;
-      margin-bottom: 12px;
     }
     .num {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 12px;
+      color: var(--fg-50);
       font-variant-numeric: tabular-nums;
     }
     h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
     }
     p {
-      margin: 0 0 14px;
-      font-size: 16px;
-      color: var(--ink-2);
+      margin: 0 0 10px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--fg-70);
     }
     p:last-child { margin-bottom: 0; }
-    a.link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid transparent;
-      transition: border-color 150ms var(--ease);
-    }
-    a.link:hover { border-bottom-color: var(--accent); }
 
-    .pager {
+    a.inline-link {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--fg-40);
+      transition: text-decoration-color 160ms var(--ease);
+    }
+    a.inline-link:hover { text-decoration-color: var(--fg); }
+
+    .bottom-nav {
       margin-top: 28px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      font-size: 13px;
     }
-    .pager a {
+    .bottom-nav a {
+      color: var(--fg-58);
       text-decoration: none;
-      color: var(--ink);
-      transition: transform 160ms var(--ease), color 160ms var(--ease);
+      transition: color 150ms var(--ease);
     }
-    .pager a:hover { color: var(--accent); transform: translateX(3px); }
-    .pager-k { display: block; font-size: 12.5px; color: var(--muted); }
-    .pager-v { display: block; font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .pager a.next { text-align: right; }
-
-    @keyframes enter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .enter { animation: enter 440ms var(--ease) both; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .enter { animation: none; }
-      .theme-btn, .toc a, a.link, .pager a { transition: none; }
-    }
+    .bottom-nav a:hover { color: var(--fg); }
   </style>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="#1B1C21"/>
-          <rect x="0.5" y="0.5" width="27" height="27" rx="7.5" stroke="rgba(255,255,255,0.12)"/>
-          <path d="M7.5 10h13" stroke="#1E9BFF" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M7.5 14h9.5" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M7.5 18h6" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round"/>
+  <main>
+    <header>
+      <a class="logo-link" href="./index.html" aria-label="Bound home">
+        <svg width="32" height="32" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="bound-ribbon-clip">
+              <circle cx="256" cy="256" r="218" />
+            </clipPath>
+          </defs>
+          <circle cx="256" cy="256" r="230" fill="#22242C" stroke="rgba(255,255,255,0.28)" stroke-width="14" />
+          <g clip-path="url(#bound-ribbon-clip)">
+            <path d="M -25 271 C 106 271, 162 206, 256 206 C 350 206, 406 142, 537 142" fill="none" stroke="#1E9BFF" stroke-width="34" stroke-linecap="round" />
+            <path d="M -25 321 C 106 321, 162 256, 256 256 C 350 256, 406 191, 537 191" fill="none" stroke="#3DDC84" stroke-width="34" stroke-linecap="round" />
+            <path d="M -25 370 C 106 370, 162 306, 256 306 C 350 306, 406 241, 537 241" fill="none" stroke="#FFB020" stroke-width="34" stroke-linecap="round" />
+          </g>
         </svg>
-        Bound
       </a>
-      <div class="nav-group">
-        <nav aria-label="Legal">
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html" aria-current="page">Terms</a>
-          <a href="mailto:algomancerx@gmail.com">Support</a>
-        </nav>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
-      </div>
-    </div>
-    <div class="progress-bar" id="readProgress"></div>
-  </header>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+    </header>
 
-  <main class="container enter">
-    <div class="doc-header">
-      <div>
-        <div class="doc-meta mono">EFFECTIVE DEC 3, 2026 &middot; com.bound.attendance</div>
-        <h1>Terms of Service</h1>
-        <p class="doc-lead">
-          By using Bound, you agree to these terms.
-        </p>
-      </div>
-      <div class="doc-switch" role="navigation" aria-label="Document switcher">
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html" aria-current="page">Terms</a>
+    <div class="crumb-row">
+      <a href="./index.html">&larr; bound</a>
+      <div class="crumb-links">
+        <a href="./privacy.html">privacy</a>
+        <a href="./terms.html" aria-current="page">terms</a>
       </div>
     </div>
 
-    <div class="layout">
-      <aside class="rail">
-        <p class="rail-title">On this page</p>
-        <div class="toc" id="toc">
-          <a href="#purpose" class="active">01 App scope</a>
-          <a href="#subscriptions">02 Subscriptions</a>
-          <a href="#backups">03 Local backups</a>
-          <a href="#ownership">04 Ownership</a>
-          <a href="#liability">05 Liability</a>
-          <a href="#contact">06 Contact</a>
-        </div>
-        <div class="rail-foot">
-          Developer: <strong>algomancerx</strong><br />
-          <a class="link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>
-        </div>
-      </aside>
+    <div class="intro">
+      <h1>Terms of Service</h1>
+      <p class="lead">
+        By using Bound, you agree to these terms.
+      </p>
+      <p class="meta-line mono">dec 3, 2026 &middot; com.bound.attendance &middot; algomancerx</p>
+    </div>
 
-      <article>
-        <section id="purpose">
-          <div class="sec-head">
-            <span class="num mono">01</span>
+    <div class="sections">
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">01</span>
+          <div>
             <h2>Attendance tracking scope</h2>
+            <p>
+              Bound calculates percentages, skip buffers, and recovery estimates from the schedules, logs, and holidays you enter. Official attendance records and exam eligibility depend on your school or university, so verify final standing with your institution before skipping classes.
+            </p>
           </div>
-          <p>
-            Bound calculates percentages, skip buffers, and recovery estimates from the schedules, logs, and holidays you enter. Official attendance records and exam eligibility depend on your school or university, so verify final standing with your institution before skipping classes.
-          </p>
-        </section>
-
-        <section id="subscriptions">
-          <div class="sec-head">
-            <span class="num mono">02</span>
-            <h2>Bound Pro subscriptions</h2>
-          </div>
-          <p>
-            Bound Pro is offered through Semester (6-month) and Yearly (12-month) auto-renewing plans on Google Play. Payment is charged to your Google Play account at purchase and renews automatically unless cancelled before the current period ends.
-          </p>
-          <p>
-            Manage or cancel anytime under Google Play &rarr; Subscriptions. Refunds follow Google Play's refund policy.
-          </p>
-        </section>
-
-        <section id="backups">
-          <div class="sec-head">
-            <span class="num mono">03</span>
-            <h2>Local backups</h2>
-          </div>
-          <p>
-            Your records live locally on your device. Uninstalling Bound, clearing app storage, or losing your phone removes local data, so export a JSON backup from Settings if you want an extra copy.
-          </p>
-        </section>
-
-        <section id="ownership">
-          <div class="sec-head">
-            <span class="num mono">04</span>
-            <h2>Ownership</h2>
-          </div>
-          <p>
-            Bound and its code, design, and brand assets belong to algomancerx. You receive a personal license to run the app for your own academic tracking.
-          </p>
-        </section>
-
-        <section id="liability">
-          <div class="sec-head">
-            <span class="num mono">05</span>
-            <h2>Warranty &amp; liability</h2>
-          </div>
-          <p>
-            Bound is provided as-is without warranties of uninterrupted reminders or error-free calculations. To the extent permitted by law, algomancerx is not liable for academic penalties, missed classes, or data loss from using the app.
-          </p>
-        </section>
-
-        <section id="contact">
-          <div class="sec-head">
-            <span class="num mono">06</span>
-            <h2>Updates &amp; contact</h2>
-          </div>
-          <p>
-            Updated terms will be posted at this URL with a revised effective date. Questions: <a class="link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
-          </p>
-        </section>
-
-        <div class="pager">
-          <a href="./privacy.html">
-            <span class="pager-k">&larr; Previous</span>
-            <span class="pager-v">Privacy Policy</span>
-          </a>
-          <a class="next" href="./index.html">
-            <span class="pager-k">Home &rarr;</span>
-            <span class="pager-v">Legal Hub</span>
-          </a>
         </div>
-      </article>
+      </section>
+
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">02</span>
+          <div>
+            <h2>Bound Pro subscriptions</h2>
+            <p>
+              Bound Pro is offered through Semester (6-month) and Yearly (12-month) auto-renewing plans on Google Play. Payment is charged to your Google Play account at purchase and renews automatically unless cancelled before the current period ends.
+            </p>
+            <p>
+              Manage or cancel anytime under Google Play &rarr; Subscriptions. Refunds follow Google Play's refund policy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">03</span>
+          <div>
+            <h2>Local backups</h2>
+            <p>
+              Your records live locally on your device. Uninstalling Bound, clearing app storage, or losing your phone removes local data, so export a JSON backup from Settings if you want an extra copy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">04</span>
+          <div>
+            <h2>Ownership</h2>
+            <p>
+              Bound and its code, design, and brand assets belong to algomancerx. You receive a personal license to run the app for your own academic tracking.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">05</span>
+          <div>
+            <h2>Warranty &amp; liability</h2>
+            <p>
+              Bound is provided as-is without warranties of uninterrupted reminders or error-free calculations. To the extent permitted by law, algomancerx is not liable for academic penalties, missed classes, or data loss from using the app.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-grid">
+          <span class="num mono">06</span>
+          <div>
+            <h2>Updates &amp; contact</h2>
+            <p>
+              Updated terms will be posted at this URL with a revised effective date. Questions: <a class="inline-link" href="mailto:algomancerx@gmail.com">algomancerx@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="./privacy.html">&larr; privacy policy</a>
+      <a href="./index.html">home &rarr;</a>
     </div>
   </main>
 
@@ -467,8 +311,8 @@
     (function () {
       var btn = document.getElementById('themeToggle');
       var root = document.documentElement;
-      var sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-      var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var sunSvg = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M 9 6.9 C 9.6 6.9 10.16 7.15 10.55 7.55 C 10.9 7.95 11.1 8.45 11.1 9 C 11.1 10.16 10.16 11.1 9 11.1 C 7.84 11.1 6.9 10.16 6.9 9 C 6.9 7.84 7.84 6.9 9 6.9 Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 2.9V4.45M9 13.55V15.1M2.9 9H4.45M13.55 9H15.1M4.7 4.7L5.8 5.8M12.2 12.2L13.3 13.3M13.3 4.7L12.2 5.8M5.8 12.2L4.7 13.3"/></svg>';
+      var moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
       function isDarkMode() {
         return root.getAttribute('data-theme') === 'dark' ||
@@ -485,27 +329,6 @@
         localStorage.setItem('bound_legal_theme', next);
         syncIcon();
       });
-
-      var bar = document.getElementById('readProgress');
-      window.addEventListener('scroll', function () {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
-      }, { passive: true });
-
-      var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
-      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-      if ('IntersectionObserver' in window && sections.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              links.forEach(function (l) { l.classList.remove('active'); });
-              var match = document.querySelector('#toc a[href="#' + entry.target.id + '"]');
-              if (match) match.classList.add('active');
-            }
-          });
-        }, { rootMargin: '-20% 0px -65% 0px' });
-        sections.forEach(function (s) { obs.observe(s); });
-      }
     })();
   </script>
 </body>
